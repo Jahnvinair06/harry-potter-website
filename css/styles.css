@@ -1,0 +1,324 @@
+/* Harry Potter Theme Styles */
+
+/* Root Variables */
+:root {
+    --primary-color: #000000; /* Black */
+    --secondary-color: #FFD700; /* Gold */
+    --accent-color: #800000; /* Maroon */
+    --dark-blue: #191970; /* Midnight Blue */
+    --text-color: #FFFFFF; /* White */
+    --glow-color: #FFD700; /* Gold glow */
+}
+
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cinzel', serif;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    text-shadow: 0 0 20px var(--glow-color);
+    animation: pulse 2s ease-in-out infinite alternate;
+}
+
+h2 {
+    font-size: 2rem;
+    color: var(--accent-color);
+    margin-bottom: 30px;
+}
+
+p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Header/Home Section */
+header {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.background-animation {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(2px 2px at 20px 30px, var(--secondary-color), transparent),
+                      radial-gradient(2px 2px at 40px 70px, var(--secondary-color), transparent),
+                      radial-gradient(1px 1px at 90px 40px, var(--secondary-color), transparent),
+                      radial-gradient(1px 1px at 130px 80px, var(--secondary-color), transparent),
+                      radial-gradient(2px 2px at 160px 30px, var(--secondary-color), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 4s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.particles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, var(--accent-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-100vh); }
+}
+
+.castle-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 200px;
+    background: linear-gradient(to top, var(--dark-blue), transparent);
+    clip-path: polygon(0% 100%, 10% 80%, 20% 90%, 30% 70%, 40% 85%, 50% 60%, 60% 75%, 70% 50%, 80% 65%, 90% 40%, 100% 55%, 100% 100%);
+    opacity: 0.7;
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 1;
+}
+
+#animated-subtitle {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    overflow: hidden;
+    border-right: 2px solid var(--secondary-color);
+    white-space: nowrap;
+    animation: typing 3.5s steps(20, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+}
+
+@keyframes slideInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glow {
+    0% { text-shadow: 0 0 10px var(--glow-color); }
+    100% { text-shadow: 0 0 20px var(--glow-color), 0 0 30px var(--glow-color); }
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--secondary-color); }
+}
+
+@keyframes cardFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    animation: sparkle 2s linear infinite;
+}
+
+@keyframes sparkle {
+    0% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0); }
+}
+
+/* Sections */
+section {
+    padding: 60px 0;
+    opacity: 0;
+    transform: translateY(50px);
+    animation: slideInUp 1s ease-out forwards;
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+}
+
+#about {
+    background: linear-gradient(135deg, var(--dark-blue), var(--primary-color));
+}
+
+#movies, #characters {
+    background-color: var(--primary-color);
+}
+
+#interaction {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+}
+
+/* Movie and Character Cards */
+.movies-grid, .characters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.movie-card, .character-card {
+    background: linear-gradient(135deg, var(--dark-blue), var(--accent-color));
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    animation: cardFloat 6s ease-in-out infinite;
+}
+
+.movie-card:hover, .character-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+    border-color: var(--secondary-color);
+}
+
+.movie-card h3, .character-card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.movie-card p, .character-card p {
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+/* Interaction Section */
+#spell-button {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: var(--primary-color);
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-family: 'Cinzel', serif;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+}
+
+#spell-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(255, 215, 0, 0.5);
+}
+
+#spell-result {
+    margin-top: 20px;
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#spell-result.show {
+    opacity: 1;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    padding: 20px 0;
+    text-align: center;
+    border-top: 2px solid var(--secondary-color);
+}
+
+footer p {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    margin: 0;
+    text-shadow: 0 0 10px var(--glow-color);
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .movies-grid, .characters-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .castle-silhouette {
+        width: 300px;
+        height: 150px;
+    }
+}
